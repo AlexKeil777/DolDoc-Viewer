@@ -2,7 +2,7 @@
 
 Write [TempleOS](https://templeos.org/) documents in VS Code, and see them just as TempleOS shows them while you type.
 
-![The text of a document on the left, its page with colors, links, trees, a picture and 3D models on the right](https://raw.githubusercontent.com/AlexKeil777/TempleOS-on-metal/main/vscode-doldoc/images/page.png)
+![The text of a document on the left, its page with colors, links, trees, a picture and 3D models on the right](https://raw.githubusercontent.com/AlexKeil777/DolDoc-Viewer/main/images/page.png)
 
 DolDoc is the document format of TempleOS, the operating system that Terry A. Davis wrote on his own. Everything in it is a DolDoc document, from the help pages to the source code: text with colors, links, folding trees, sprites, 3D models and songs in it.
 
@@ -12,7 +12,7 @@ DolDoc is the document format of TempleOS, the operating system that Terry A. Da
 
 **It follows every key press.** You don't need to save first.
 
-![Typing a document while its page follows along](https://raw.githubusercontent.com/AlexKeil777/TempleOS-on-metal/main/vscode-doldoc/images/typing.gif)
+![Typing a document while its page follows along](https://raw.githubusercontent.com/AlexKeil777/DolDoc-Viewer/main/images/typing.gif)
 
 **Help while you type.** Type `$` for a list of all commands. Point at a command to read what it does. Mistakes are underlined, colors have a color picker, trees show up in the outline, and Ctrl+click follows links.
 

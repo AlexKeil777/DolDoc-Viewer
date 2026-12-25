@@ -7,12 +7,11 @@
   "license": "Unlicense",
   "repository": {
     "type": "git",
-    "url": "https://github.com/AlexKeil777/TempleOS-on-metal.git",
-    "directory": "vscode-doldoc"
+    "url": "https://github.com/AlexKeil777/DolDoc-Viewer.git"
   },
-  "homepage": "https://github.com/AlexKeil777/TempleOS-on-metal/tree/main/vscode-doldoc#readme",
+  "homepage": "https://github.com/AlexKeil777/DolDoc-Viewer#readme",
   "bugs": {
-    "url": "https://github.com/AlexKeil777/TempleOS-on-metal/issues"
+    "url": "https://github.com/AlexKeil777/DolDoc-Viewer/issues"
   },
   "categories": [
     "Programming Languages",
