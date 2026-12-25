@@ -1,0 +1,21 @@
+{
+  "scopeName": "text.doldoc",
+  "name": "DolDoc",
+  "patterns": [
+    {"match": "␀[^␀]*(␀|$)", "name": "comment.line.picture.doldoc"},
+    {"match": "\\$\\$", "name": "constant.character.escape.doldoc"},
+    {
+      "begin": "\\$", "end": "\\$", "contentName": "string.unquoted.command.doldoc",
+      "beginCaptures": {"0": {"name": "punctuation.definition.tag.begin.doldoc"}},
+      "endCaptures": {"0": {"name": "punctuation.definition.tag.end.doldoc"}},
+      "patterns": [
+        {"match": "\\b(BLACK|BLUE|GREEN|CYAN|RED|PURPLE|BROWN|LTGRAY|DKGRAY|LTBLUE|LTGREEN|LTCYAN|LTRED|LTPURPLE|YELLOW|WHITE|ON|OFF|TRUE|FALSE)\\b", "name": "constant.language.doldoc"},
+        {"match": "([+-])([A-Z]+)\\b", "captures": {"1": {"name": "keyword.operator.doldoc"}, "2": {"name": "storage.modifier.doldoc"}}},
+        {"match": "\\b(T|LEN|A|D|HTML|LE|LM|RE|RM|BI|BP|RT|SX|SY|SCX|U)\\s*(=)", "captures": {"1": {"name": "variable.parameter.doldoc"}, "2": {"name": "keyword.operator.doldoc"}}},
+        {"match": "\\b(TX|CR|SR|TB|PB|CU|MK|PT|CL|PL|LM|RM|HD|FO|ID|FG|BG|FD|BD|WW|HL|BK|IV|UL|SX|SY|CM|AN|LK|BT|DA|CB|LS|MA|MU|HX|TR|SP|IB|IS|SO|HC|ER)\\b", "name": "keyword.control.doldoc"},
+        {"begin": "\"", "end": "\"|(?=\\$)", "name": "string.quoted.double.doldoc", "patterns": [{"match": "\\\\([0'`\\\\\"dnrt]|[xX][0-9A-Fa-f]{1,2})", "name": "constant.character.escape.doldoc"}]},
+        {"match": "-?\\b(0[xX][0-9A-Fa-f]+|\\d+(\\.\\d+)?)\\b", "name": "constant.numeric.doldoc"}
+      ]
+    }
+  ]
+}

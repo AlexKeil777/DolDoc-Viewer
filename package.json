@@ -1,0 +1,204 @@
+{
+  "name": "doldoc",
+  "displayName": "DolDoc for TempleOS",
+  "description": "Write TempleOS documents and see them exactly as TempleOS shows them, with sprites, 3D models and songs.",
+  "version": "1.0.0",
+  "publisher": "AlexKeil777",
+  "license": "Unlicense",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AlexKeil777/TempleOS-on-metal.git",
+    "directory": "vscode-doldoc"
+  },
+  "homepage": "https://github.com/AlexKeil777/TempleOS-on-metal/tree/main/vscode-doldoc#readme",
+  "bugs": {
+    "url": "https://github.com/AlexKeil777/TempleOS-on-metal/issues"
+  },
+  "categories": [
+    "Programming Languages",
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "TempleOS",
+    "DolDoc",
+    "HolyC",
+    "Terry Davis",
+    "sprite"
+  ],
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0000AA",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.97.0"
+  },
+  "main": "./extension.js",
+  "scripts": {
+    "test": "node test/test.js && node test/usb.js"
+  },
+  "activationEvents": [
+    "onFileSystem:doldoc",
+    "onLanguage:holyc",
+    "workspaceContains:**/*.DD",
+    "workspaceContains:**/*.HC"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "doldoc",
+        "aliases": [
+          "DolDoc"
+        ],
+        "extensions": [
+          ".DD"
+        ],
+        "configuration": "./data/language.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "doldoc",
+        "scopeName": "text.doldoc",
+        "path": "./data/doldoc.tmLanguage.json"
+      }
+    ],
+    "configurationDefaults": {
+      "[doldoc]": {
+        "editor.wordWrap": "on",
+        "editor.insertSpaces": false,
+        "editor.detectIndentation": false,
+        "editor.tabSize": 8,
+        "editor.wordBasedSuggestions": "off",
+        "editor.unicodeHighlight.ambiguousCharacters": false,
+        "editor.foldingImportsByDefault": true,
+        "files.trimTrailingWhitespace": false,
+        "files.insertFinalNewline": false,
+        "files.trimFinalNewlines": false
+      }
+    },
+    "customEditors": [
+      {
+        "viewType": "doldoc.page",
+        "displayName": "DolDoc Page",
+        "selector": [
+          {
+            "filenamePattern": "*.DD"
+          }
+        ],
+        "priority": "default"
+      },
+      {
+        "viewType": "doldoc.code",
+        "displayName": "DolDoc Page",
+        "selector": [
+          {
+            "filenamePattern": "*.{HC,HH}"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "commands": [
+      {
+        "command": "doldoc.new",
+        "title": "New DolDoc Document",
+        "shortTitle": "DolDoc Document"
+      },
+      {
+        "command": "doldoc.text",
+        "title": "Edit DolDoc Text",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "doldoc.page",
+        "title": "Show DolDoc Page",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "doldoc.picture",
+        "title": "Insert Picture as Sprite…",
+        "icon": "$(file-media)"
+      },
+      {
+        "command": "doldoc.stick",
+        "title": "Put on My TempleOS Stick…"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "doldoc.text",
+          "when": "activeCustomEditorId =~ /^doldoc\\./",
+          "group": "navigation@1"
+        },
+        {
+          "command": "doldoc.page",
+          "when": "resourceScheme == doldoc && !activeCustomEditorId",
+          "group": "navigation@1"
+        },
+        {
+          "command": "doldoc.picture",
+          "when": "resourceScheme == doldoc && !activeCustomEditorId",
+          "group": "navigation@2"
+        },
+        {
+          "command": "doldoc.stick",
+          "when": "resourceExtname =~ /^\\.(DD|HC|HH)$/i",
+          "group": "doldoc"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "doldoc.text",
+          "when": "resourceExtname =~ /^\\.(DD|HC|HH)$/i",
+          "group": "navigation@4"
+        },
+        {
+          "command": "doldoc.stick",
+          "when": "resourceExtname =~ /^\\.(DD|HC|HH)$/i",
+          "group": "5_doldoc"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "doldoc.text",
+          "when": "resourceExtname =~ /^\\.(DD|HC|HH)$/i"
+        },
+        {
+          "command": "doldoc.page",
+          "when": "resourceExtname =~ /^\\.(DD|HC|HH)$/i"
+        },
+        {
+          "command": "doldoc.picture",
+          "when": "resourceScheme == doldoc"
+        },
+        {
+          "command": "doldoc.stick",
+          "when": "resourceExtname =~ /^\\.(DD|HC|HH)$/i"
+        }
+      ],
+      "file/newFile": [
+        {
+          "command": "doldoc.new",
+          "group": "file"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "doldoc.page",
+        "key": "ctrl+k v",
+        "mac": "cmd+k v",
+        "when": "editorTextFocus && resourceScheme == doldoc"
+      }
+    ]
+  }
+}

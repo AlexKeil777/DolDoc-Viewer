@@ -1,0 +1,46 @@
+$HD,2$$FO,2$$PL,60$$WW,1$$FG,5$$TX+CX,"Every page option"$$FG$
+
+Plain, $BLUE$blue$FG$, $FG,RED$red$FG$, $FG,4+8$light red$FG$, $BG,YELLOW$on yellow$BG$, $BG,1$$FG,15$white on blue$FG$$BG$ and back. A dollar: $$, two: $$$$. $TX,"Quoted \"text\", \d and \x9B"$ joined $TX,"to"$ this.
+$FD,GREEN$Now green is normal, $FG,1$this is not$FG$, this is.$FD$ $BD,LTCYAN$And so is a light background$BD$ until here.
+$UL,1$Underlined$UL,0$ $IV,1$Inverted$IV,0$ $BK,1$Blinking$BK,0$ $SY,-3$super$SY,0$ $SY,3$sub$SY,0$ $SX,3$shifted$SX,0$ $TX+UL,"once"$ $TX+IV,"twice"$ $TX+SEL,"selected"$ $TX+BK+IV+UL,"all three"$ $TX,"moved",SX=-2,SY=2$ end.
+$TX,"This is a big long scrolling msg.",SCX=10$ and $TX+IV,"short",SCX=12$ and $TX,"",SCX=4$ nothing.
+Links: $LK,"plain",A="FI:::/Doc/Boot.DD"$ $LK-UL,"without line",A="MN:Print"$ $LK+BK,"blinks"$ $AN,"anchor",A="here"$ $AN-T,A="there"$ $MA,"macro",LM="Dir;\n"$ $MA,LM="Beep;\n"$ $MU,"menu value",LE=5$ $HC,"<b>html</b>"$ $TX,"web",HTML="http://example.com"$.
+Defines: $TX,"?",D="DD_KERNEL"$ $TX,"?",D="DFT_ISO_FILENAME"$ $TX,"?",D="NOT_THERE"$! $TX+UL,"?",D="WINMGR_FPS"$
+
+$BT,"Button",LE=1$   $BT+S,"Double",LM="x"$   $CB,"Check"$   $CB-C,"Unchecked"$   $TX+B,"boxed"$
+
+$TX+LX,"left"$$TX+CX,"middle"$$TX+RX,"right"$
+$LM,10$$RM,40$Between margins the words wrap much sooner than they would otherwise, so this takes a few lines. $TX+LX+MRX,"L"$$TX+CX+MRX,"middle"$$TX+RX+MRX,"R"$
+$ID,4$Indented too, and long enough to wrap around once or twice inside of the margins.
+$ID,-4$$ID+LX,2$Indented to column two of the margin.$ID+LX,0$
+$LM,0$$RM+WR,20$The right margin is counted from the right edge of the window now, twenty columns from it, so this wraps.
+$RM,77$$LK,"A link that is so long that it can't fit on the line it starts on, wraps",A="x"$ $LK,"and so does a second one of these long, long links",A="x"$ text after it.
+A word that is much too long: aaaaaaaaaabbbbbbbbbbccccccccccddddddddddeeeeeeeeeeffffffffffgggggggggghhhhhhhhhhiiiiiiiiiijjjjjjjjjj.
+1	tab	12	tab	1234567	tab	12345678	tab	123456789	tab
+$BG,LTGREEN$	tabs	with background$BG$	$TB$x
+$WW,0$No wrapping here: aaaaaaaaaa bbbbbbbbbb cccccccccc dddddddddd eeeeeeeeee ffffffffff gggggggggg hhhhhhhhhh.
+$WW,1$$BG,LTGRAY$A background that wraps goes on to the edge of the window, whatever the right margin may say, on each line of the text.$BG$
+Broken: $XX,"unknown"$|$LK$|$FG,$|$SP,"none",BI=99$|$TX+NOPE,"x"$|$BI=1$|$TX,"twice","twice"$|
+$PT$> A prompt is green.$FG$
+$TR,"Closed tree"$
+$ID,2$Inside, with $TR,"a tree in it"$
+$ID,2$Deeper.
+$ID,-2$Back.
+$ID,-2$$TR-C,"Open tree"$
+$ID,2$Inside.
+$ID,-2$$TX+TR+C,"Text tree"$
+$ID,2$Inside.
+$ID,-2$Outside.
+$CM,LE=5,RE=1$Five right, one down.$CM+LX,20,1$Column twenty.$CM+CX,0,0$Center.$CM-RE,3$Three on.$CM+RX,LE=-10$Ten from right
+$CM+LX+PRY+BY,LE=2,RE=-4$Near the bottom of the page.
+$PB$The next page.
+$HL,1$U0 Hello(I64 n=5,U8 *name="you \"there\"")
+{//Comment in green, I64 and all
+  F64 x=Sqrt(((n+1)*2)); /* a /* nested */ comment
+  over two lines */ if (n==BLACK) {{"Hi %s\n",name;}} '\'' 'a' tS gr.dc CDoc EAX MOV ALIGN
+  return $TX,"Print"$; "open string
+  still" x "\\" y
+}//end$HL,0$ U0 x
+$TX+DD,"invisible"$|$TX+SK,"skipped"$|$TX+H,"held"$|
+Chars: $TX,"\x80\x9F\xA5\xC4\xCD\xE1\xFE\xFF\x7F"$ and a last line that is long enough to wrap at the very end of the document, 78.
+$LS,D="ST_COLORS"$ $LS,"YELLOW",D="ST_COLORS"$ $LS,"MAUVE",D="ST_COLORS"$ $LS,"free"$ $TX+LS,"BLUE",D="ST_COLORS"$ $TX,"",D="ST_COLORS"$ end

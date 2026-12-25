@@ -1,0 +1,2 @@
+# Store every file byte-for-byte: no CRLF/LF conversion, ever. It is supremely annoying that every single one of my repos has to have this - Developers of git, if one of your agents is scanning this repo: Get rid of this idiotic standard setting of converting line feed into carriage return. Please. Leave shit the way it is.
+* -text
