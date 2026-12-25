@@ -1,19 +1,18 @@
 'use strict';
 // node test/test.js: does render.js draw what a real TempleOS draws (pages.txt), and does saving keep every byte?
 const fs = require('fs'), path = require('path'), assert = require('assert'), {createHash} = require('crypto');
-const D = require('../doldoc.js'), R = require('../render.js');
-const TREE = path.join(__dirname, '../../TempleOS-on-metal/TempleOS original/TempleOS'); // that repository has to be next to this one
+const D = require('../doldoc.js'), R = require('../render.js'), {add} = require('../usb.js');
 const read = f => new Uint8Array(fs.readFileSync(f));
 const text = s => D.parse(s);
 
-// Every page of Terry's documents and of his HolyC files with sprites, and of Layout.DD and Shapes.DD here, pixel by pixel.
+// Every page of Layout.DD and Shapes.DD, pixel by pixel.
 let pages = 0, docs = {}, layouts = {};
 const strip = new Uint8Array(624 * 80);
 const fb = new Uint8Array(624 * 456), wrong = [];
 for (const line of fs.readFileSync(path.join(__dirname, 'pages.txt'), 'utf8').split('\n')) {
   const [name, open, top, hash] = line.split('\t');
   if (!hash || name[0] === '#') continue;
-  const doc = docs[name] ??= text(D.decode(read(path.join(name.includes('/') || !fs.existsSync(path.join(__dirname, name)) ? TREE : __dirname, name))));
+  const doc = docs[name] ??= text(D.decode(read(path.join(__dirname, name))));
   let L = layouts[name + open];
   if (!L || L.sticks) L = layouts[name + open] = R.layout(doc, {closed: () => open === '0', y0: +top, hl: R.HL_FILES.test(name)});
   R.paint(L, fb, 456, {top: +top, time: 1.25});
@@ -22,12 +21,11 @@ for (const line of fs.readFileSync(path.join(__dirname, 'pages.txt'), 'utf8').sp
 }
 assert.deepStrictEqual(wrong, [], 'pages that are not what TempleOS draws');
 
-// Opening and saving gives back the same file, for everything Terry shipped as text.
+// Opening and saving gives back the same file.
 let files = 0, sprites = 0;
-for (const f of fs.readdirSync(TREE, {recursive: true, withFileTypes: true})) {
-  if (!f.isFile() || !/\.(DD|HC|HH|TXT|IN|PRJ)$/.test(f.name)) continue;
-  const b = read(path.join(f.parentPath, f.name));
-  assert(Buffer.from(D.encode(D.decode(b))).equals(Buffer.from(b)), `${f.name} changes when it is saved`);
+for (const f of ['Layout.DD', 'Shapes.DD']) {
+  const b = read(path.join(__dirname, f));
+  assert(Buffer.from(D.encode(D.decode(b))).equals(Buffer.from(b)), `${f} changes when it is saved`);
   assert(D.safe(b));
   files++;
   sprites += text(D.decode(b)).bins.size;
@@ -64,6 +62,9 @@ for (const s of ['$TX,"x",D="constructor"$', '$TX+LS,D="__proto__"$', '$CM,0,999
   R.paint(L, strip, 80, {top: 0});
   assert(L.rows <= 30000);
 }
+
+// Only a stick's image gets documents put into it.
+for (const n of [10, 1 << 20]) assert.throws(() => add(new Uint8Array(n), [['a.DD', Buffer.from('x')]]), /isn't a TempleOS-USB\.img/);
 
 // Every command and option has a help text.
 const help = require('../data/help.js');

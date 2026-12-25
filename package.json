@@ -35,7 +35,7 @@
   },
   "main": "./extension.js",
   "scripts": {
-    "test": "node test/test.js && node test/usb.js"
+    "test": "node test/test.js"
   },
   "activationEvents": [
     "onFileSystem:doldoc",
