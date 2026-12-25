@@ -422,6 +422,13 @@ async function imageIn(data) {
 const reported = f => async (...a) => { try { return await f(...a); } catch (e) { window.showErrorMessage(e.message); } };
 
 const KIND = vscode.DocumentDropOrPasteEditKind.Empty.append('doldoc');
+// The picture in what was pasted or dropped: what to insert for it, and the sprite to store.
+async function pictureEdits(Edit, title, doc, pos, data) {
+  const image = await imageIn(data);
+  if (!image) return;
+  const {text, sprites} = await picture(doc, pos, ...image);
+  return [Object.assign(new Edit(text, title, KIND), {additionalEdit: store(new vscode.WorkspaceEdit(), doc, sprites)})];
+}
 const pasting = {
   // Copied text takes its pictures along to other documents.
   prepareDocumentPaste(doc, ranges, data) {
@@ -448,19 +455,11 @@ const pasting = {
       if (sprites.length) edit.additionalEdit = store(new vscode.WorkspaceEdit(), doc, sprites);
       return [edit];
     }
-    const image = await imageIn(data);
-    if (!image) return;
-    const {text, sprites} = await picture(doc, ranges[0].start, ...image);
-    return [Object.assign(new vscode.DocumentPasteEdit(text, 'Paste as a sprite', KIND), {additionalEdit: store(new vscode.WorkspaceEdit(), doc, sprites)})];
+    return pictureEdits(vscode.DocumentPasteEdit, 'Paste as a sprite', doc, ranges[0].start, data);
   }),
 };
 const dropping = {
-  provideDocumentDropEdits: reported(async (doc, pos, data) => {
-    const image = await imageIn(data);
-    if (!image) return;
-    const {text, sprites} = await picture(doc, pos, ...image);
-    return Object.assign(new vscode.DocumentDropEdit(text, 'Insert as a sprite', KIND), {additionalEdit: store(new vscode.WorkspaceEdit(), doc, sprites)});
-  }),
+  provideDocumentDropEdits: reported((doc, pos, data) => pictureEdits(vscode.DocumentDropEdit, 'Insert as a sprite', doc, pos, data)),
 };
 
 // ---- The stick

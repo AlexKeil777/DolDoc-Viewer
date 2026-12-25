@@ -4,7 +4,7 @@
 // Set DOLDOC_LOG to a file to get the results in there.
 const vscode = require('vscode'), assert = require('assert'), fs = require('fs'), os = require('os'), path = require('path');
 const D = require('../doldoc.js');
-const {commands, window, workspace, Uri} = vscode, TREE = path.join(__dirname, '../../TempleOS original/TempleOS');
+const {commands, window, workspace, Uri} = vscode, TREE = path.join(__dirname, '../../TempleOS-on-metal/TempleOS original/TempleOS');
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const until = async (what, f) => { for (let i = 0; i < 100; i++) { const v = await f(); if (v) return v; await wait(100); } throw Error(`never happened: ${what}`); };
 const log = s => { console.log(s); if (process.env.DOLDOC_LOG) fs.appendFileSync(process.env.DOLDOC_LOG, s + '\n'); };

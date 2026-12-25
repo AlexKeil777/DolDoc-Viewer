@@ -350,25 +350,21 @@ function pencil(fb, W, H) {
     for (let i = 0; i <= d; i++) { p = [hi(x), hi(y), hi(z)]; plot(p); x += ex; y += ey; z += ez; }
     if (p[0] !== b[0] || p[1] !== b[1] || p[2] !== b[2]) plot(b);
   };
-  const disc = (x, y, z, w) => {
-    const half = w >> 1;
-    if (w < PENS) for (let i = 0; i < w; i++) span(false, lo[w][i] + x, hiEdge[w][i] + x, y + i - half, z, z);
-    else for (let i = 0, rr = (w + 2 >> 1) ** 2; i <= w; i++) { const s = Math.sqrt(rr - (i - half) ** 2); span(false, tr(-s + x), tr(s + x), y + i - half, z, z); }
-  };
-  // Half a disc, the round end of a thick line. 0 = upper, 1 = lower, 2 = left, 3 = right half.
-  const cap = ([x, y, z], w, n) => {
-    const half = w >> 1, down = n > 1, [c, d] = down ? [y, x] : [x, y], rr = (w + 2 >> 1) ** 2;
-    const from = n & 1 ? half + 1 : 0, to = n & 1 ? (w < PENS ? w : w + 1) : half;
+  // A disc, or only its rows (or columns) from..to-1.
+  const disc = ([x, y, z], w, down = false, from = 0, to = w < PENS ? w : w + 1) => {
+    const half = w >> 1, [c, d] = down ? [y, x] : [x, y], rr = (w + 2 >> 1) ** 2;
     for (let i = from; i < to; i++) {
       const s = w < PENS ? 0 : Math.sqrt(rr - (i - half) ** 2);
       span(down, w < PENS ? lo[w][i] + c : tr(-s + c), w < PENS ? hiEdge[w][i] + c : tr(s + c), d + i - half, z, z);
     }
   };
+  // Half a disc, the round end of a thick line. 0 = upper, 1 = lower, 2 = left, 3 = right half.
+  const cap = (p, w, n) => n & 1 ? disc(p, w, n > 1, (w >> 1) + 1) : disc(p, w, n > 1, 0, w >> 1);
   const fatLine = (a, b, w) => {
     if (w <= 0) return;
     const [dx, dy, dz] = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], ax = abs(dx), ay = abs(dy), d = Math.max(ax, ay, abs(dz));
     burn(d);
-    if (!d) return disc(...a, w);
+    if (!d) return disc(a, w);
     let [x, y, z] = a.map(v => v * S);
     const e = [div(dx, d), div(dy, d), div(dz, d)], flat = ax >= ay;
     const len = w > 1 ? tr(w * Math.sqrt(ax * ax + ay * ay) / (flat ? ax : ay)) : 0, up = len >> 1, below = len - 1 >> 1, back = (flat ? dx : dy) < 0;
@@ -399,7 +395,7 @@ function pencil(fb, W, H) {
     burn(25);
     if (w <= 0) put(x, y, z);
     else if (thick < PENS) { burn(pen[thick].length); for (const [u, v] of pen[thick]) put(x - w + u, y - w + v, z); }
-    else disc(x, y, z, thick);
+    else disc([x, y, z], thick);
   });
   const arrow = (a, b) => both([a, b], ([a, b]) => {
     stepLine(a, b, dot);
@@ -586,9 +582,7 @@ function pencil(fb, W, H) {
     for (const c of s) if (c === 9) w = Math.ceil((w + 8) / 64) * 64; else if (c === 10) { wide = Math.max(wide, w); w = 0; h += 8; } else w += 8;
     const [l, t, r, b] = [x - 2, y - 2, x + Math.max(wide, w) + 2, y + h + 2];
     text([x, y], s);
-    const old = db; db = null;
-    thinLine([l, t], [r, t]); thinLine([l, b], [r, b]); thinLine([l, t], [l, b]); thinLine([r, t], [r, b]);
-    db = old;
+    thin4([[l, t], [r, t], [r, b], [l, b]]);
   };
   const textDiamond = ([x, y0], s) => {
     const rows = [[]];
@@ -719,7 +713,7 @@ function pencil(fb, W, H) {
     } catch (e) { if (e.message !== 'fuel') throw e; }
     return box.slice();
   }
-  return {glyph, sprite, seed: v => { seed = v; }};
+  return {glyph, sprite};
 }
 
 // How far a sprite goes to the left, up, right and down of its spot, in pixels. Leaves fills out.
@@ -736,7 +730,6 @@ function reach(ops) {
 // cursor is on, and the cell it is in: TempleOS shows both in opposite colors.
 function paint(L, fb, H, {top = 0, time = 0, blink = false, cursor = null} = {}) {
   const {W, cells, from} = L, w = W * 8, rows = Math.ceil(H / 8), p = pencil(fb, w, H);
-  p.seed(1);
   for (const {x, y, i, tag, len, attr, at} of L.scrolls) {
     const t = fl(time * 64) % (tag.length * 8), a = attr & 0xffe0ff00 | 7 - (t & 7) << 16;
     if (y >= 0 && y < L.rows) for (let k = 0; k < len; k++) if (x + k >= 0 && x + k < W) {

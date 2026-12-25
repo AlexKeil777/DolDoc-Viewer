@@ -284,6 +284,6 @@ function offset(e, col) {
   return Math.min(e.map[i + 1] + col - e.map[i], (e.map[i + 3] ?? e.b) - 1);
 }
 
-return {HI, CODE, HEAD, BIN, CMDS, ARGS, FLAGS, COLORS, NONE, ATTR, toB64, ofB64, binLine, decode, encode, safe, parse, offset};
+return {HI, CODE, HEAD, BIN, CMDS, FLAGS, COLORS, NONE, ATTR, toB64, ofB64, binLine, decode, encode, safe, parse, offset};
 })();
 if (typeof module !== 'undefined') module.exports = DolDoc;

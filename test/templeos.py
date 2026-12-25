@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.dirname(os.path.dirname(HERE))
+REPO = os.path.join(os.path.dirname(os.path.dirname(HERE)), "TempleOS-on-metal")    # has to be next to this repository
 TREE = os.path.join(REPO, "TempleOS original", "TempleOS")
 spec = importlib.util.spec_from_file_location("mkusb", os.path.join(REPO, "Emachines EM350", "mkusb.py"))
 mkusb = importlib.util.module_from_spec(spec)

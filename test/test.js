@@ -2,7 +2,7 @@
 // node test/test.js: does render.js draw what a real TempleOS draws (pages.txt), and does saving keep every byte?
 const fs = require('fs'), path = require('path'), assert = require('assert'), {createHash} = require('crypto');
 const D = require('../doldoc.js'), R = require('../render.js');
-const TREE = path.join(__dirname, '../../TempleOS original/TempleOS');
+const TREE = path.join(__dirname, '../../TempleOS-on-metal/TempleOS original/TempleOS'); // that repository has to be next to this one
 const read = f => new Uint8Array(fs.readFileSync(f));
 const text = s => D.parse(s);
 
